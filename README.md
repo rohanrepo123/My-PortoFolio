@@ -78,11 +78,11 @@ I completed an **AI research internship at IIT Bombay / SAMEER (June–July 2026
 
 ## Portfolio Project Index
 
-The live site discovers public repositories from the GitHub API and displays curated project details where available. The index includes search, topic filters, and incremental loading; new public repositories are included automatically during the live refresh. Featured project summaries are based on repository READMEs and descriptions.
+The live site discovers public repositories from the GitHub API and displays curated project details where available. The index includes search, topic filters, and incremental loading; new public repositories are included automatically during the live refresh. Private repositories are excluded from both the curated fallback and the live index.
 
 
 ## Portfolio refresh
 
-Featured projects include AgentOps, RoadCap, Civic Complaint Prioritization, CivicFlow, Dxora and Corrective RAG. Project cards support category filters, keyword search, expandable architecture notes and incremental loading. Curated content remains available when the public GitHub API is unavailable.
+Featured projects include AgentOps, RoadCap, Civic Complaint Prioritization, CivicFlow, Multi-Agent Research Reporter and Corrective RAG. JanSetu AI is also included as a civic-service routing prototype. Project cards support category filters, keyword search, expandable architecture notes and incremental loading. Curated content remains available when the public GitHub API is unavailable.
 
 Static site: open `index.html` through a local HTTP server. No build or package installation is required. GitHub Pages deploys from `main` through the existing workflow.

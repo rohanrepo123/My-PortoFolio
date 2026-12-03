@@ -348,27 +348,6 @@ const projects = [
     "achievement": "4th Place — ClaudeSolvathon, IIIT Nagpur"
   },
   {
-    "name": "HR-helper",
-    "category": [
-      "rag",
-      "nlp",
-      "genai"
-    ],
-    "role": "Assessment Retrieval Assistant",
-    "language": "Python",
-    "year": "2026",
-    "url": "https://github.com/rohanrepo123/HR-helper",
-    "featured": false,
-    "priority": 24,
-    "summary": "RAG-oriented assessment discovery system focused on retrieving suitable hiring assessments from structured candidate and role requirements.",
-    "tags": [
-      "RAG",
-      "Assessment Retrieval",
-      "NLP",
-      "Recommendation"
-    ]
-  },
-  {
     "name": "Visitor Management System",
     "category": [
       "web",
@@ -692,7 +671,7 @@ const projects = [
     "year": "2026",
     "url": "https://github.com/rohanrepo123/Civic-Flow",
     "featured": true,
-    "priority": 4,
+    "priority": 1,
     "summary": "A collaborative public-service assistant with a checkpointed LangGraph workflow, FastAPI services, a React workspace and an isolated browser worker. Supports requirements discovery and resumable application assistance.",
     "metrics": [
       "Resumable workflows",
@@ -709,32 +688,32 @@ const projects = [
     "architecture": "Service request → Source retrieval → Requirements → Citizen review → Guided application"
   },
   {
-    "name": "Dxora · Website Analysis",
-    "category": [
-      "agentic",
-      "nlp",
-      "backend"
-    ],
-    "role": "Structured marketing & SEO analysis API",
+    "name": "Multi-Agent Research Reporter",
+    "category": ["agentic", "rag", "nlp", "research"],
+    "role": "Evidence Evaluation & Research Reporting",
     "language": "Python",
     "year": "2026",
-    "url": "https://github.com/rohanrepo123/Dxora-Agent",
+    "url": "https://github.com/rohanrepo123/multi-agent-research-reporter",
     "featured": true,
     "priority": 5,
-    "summary": "Built a FastAPI service that reads up to three business website pages with Playwright and generates a structured marketing and SEO report through LangGraph and Groq, with source URLs and schema validation.",
-    "metrics": [
-      "Up to 3 pages",
-      "Pydantic validation"
-    ],
-    "result": "Captures latency, token use, estimated cost and evidence quote matches. Historical model experiments are observational, rather than accuracy benchmarks.",
-    "tags": [
-      "FastAPI",
-      "LangGraph",
-      "Playwright",
-      "Groq",
-      "Pydantic"
-    ],
-    "architecture": "Website URL → Page collection → Structured analysis → Source-linked report"
+    "summary": "Resumable multi-agent evaluation workspace for comparing retrieval strategies and language-model providers on labeled claim-verification cases, with run logs and an evaluation dashboard.",
+    "metrics": ["8 synthetic verification cases", "Retrieval and provider comparisons"],
+    "result": "Results are descriptive of a small synthetic fixture, not a general accuracy benchmark.",
+    "tags": ["LangGraph", "RAG Evaluation", "BGE", "Reranking", "LLM Providers"],
+    "architecture": "Claim → Evidence Retrieval → Agent Verification → Metrics & Run Report"
+  },
+  {
+    "name": "JanSetu AI",
+    "category": ["agentic", "rag", "nlp"],
+    "role": "Civic Service Routing Prototype",
+    "language": "Jupyter Notebook",
+    "year": "2026",
+    "url": "https://github.com/rohanrepo123/JanSetu-AI-or-NagrikFlow-",
+    "featured": true,
+    "priority": 8,
+    "summary": "Notebook prototype for routing civic-service questions by topic and retrieving relevant guidance from documents and service sources using tools and vector search.",
+    "tags": ["LangGraph", "FAISS", "Tool Calling", "Civic Tech", "RAG"],
+    "architecture": "Citizen Query → Service Category → Guidance Retrieval → Context-Aware Response"
   }
 ];
 
@@ -956,7 +935,8 @@ async function fetchGitHubRepos() {
     throw new Error(`GitHub API returned ${response.status}`);
   }
 
-  return response.json();
+  const repositories = await response.json();
+  return repositories.filter((repo) => repo.private !== true);
 }
 
 async function updateGitHubTracker() {
