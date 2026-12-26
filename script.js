@@ -1,6 +1,5 @@
 const GITHUB_USER = "rohanrepo123";
 const LINKEDIN_URL = "https://www.linkedin.com/in/rohan-kumar2027/";
-const GITHUB_REFRESH_MS = 300_000;
 
 // Curated descriptions from project READMEs and the supplied resume.
 const projects = [
@@ -16,7 +15,7 @@ const projects = [
     "year": "2026",
     "url": "https://github.com/rohanrepo123/RoadCap-ReWIn-",
     "featured": true,
-    "priority": 2,
+    "priority": 3,
     "summary": "Built a traffic-sign detection and captioning pipeline with YOLO, BLIP, ViT-GPT2 and Qwen3-VL. Extended ReWaIn-MTS into approximately 11.4K image-caption pairs across 37 classes.",
     "tags": [
       "YOLOv8",
@@ -80,7 +79,7 @@ const projects = [
     "year": "2025",
     "url": "https://github.com/rohanrepo123/Civic-Complaint-Prioritization-a-NLP-approach",
     "featured": true,
-    "priority": 3,
+    "priority": 4,
     "summary": "Built multilingual complaint triage for 24,992 citizen complaints, 32 categories and four urgency levels. Compared classical ML models with IndicBERT and XLM-R, and explored NLI for urgency prediction.",
     "tags": [
       "IndicBERT",
@@ -427,7 +426,7 @@ const projects = [
     "year": "2026",
     "url": "https://github.com/rohanrepo123/AgentOps",
     "featured": true,
-    "priority": 1,
+    "priority": 2,
     "summary": "Building an incident investigation platform with typed LangGraph workflows, read-only tools for logs, metrics and databases, and FAISS retrieval over operational runbooks.",
     "tags": [
       "LangGraph",
@@ -441,7 +440,14 @@ const projects = [
       "64.44% Recall@5",
       "53-document synthetic corpus"
     ],
-    "result": "Multi-query retrieval achieved 64.44% Recall@5 on the synthetic AcmeCloud benchmark. The investigation agent is in development."
+    "result": "Multi-query retrieval achieved 64.44% Recall@5 on the synthetic AcmeCloud benchmark. The investigation agent is in development.",
+    "caseStudy": [
+      ["Problem", "Investigate incidents across documentation, logs, metrics, database state, service health and incident history."],
+      ["Approach", "Typed LangGraph workflow with read-only tools, runbook retrieval, evidence tracking and hypothesis validation."],
+      ["Evaluation", "Retrieval tuning reached 64.44% Recall@5 on a synthetic incident benchmark."],
+      ["Limitations", "The benchmark is synthetic and the incident investigation agent remains in development."],
+      ["What I learned", "TODO: add your personal takeaway from this incident-investigation project."]
+    ]
   },
   {
     "name": "Corrective RAG",
@@ -671,7 +677,7 @@ const projects = [
     "year": "2026",
     "url": "https://github.com/rohanrepo123/Civic-Flow",
     "featured": true,
-    "priority": 1,
+    "priority": 5,
     "summary": "A collaborative public-service assistant with a checkpointed LangGraph workflow, FastAPI services, a React workspace and an isolated browser worker. Supports requirements discovery and resumable application assistance.",
     "metrics": [
       "Resumable workflows",
@@ -695,12 +701,19 @@ const projects = [
     "year": "2026",
     "url": "https://github.com/rohanrepo123/multi-agent-research-reporter",
     "featured": true,
-    "priority": 5,
+    "priority": 1,
     "summary": "Resumable multi-agent evaluation workspace for comparing retrieval strategies and language-model providers on labeled claim-verification cases, with run logs and an evaluation dashboard.",
     "metrics": ["8 synthetic verification cases", "Retrieval and provider comparisons"],
     "result": "Results are descriptive of a small synthetic fixture, not a general accuracy benchmark.",
     "tags": ["LangGraph", "RAG Evaluation", "BGE", "Reranking", "LLM Providers"],
-    "architecture": "Claim → Evidence Retrieval → Agent Verification → Metrics & Run Report"
+    "architecture": "Claim → Hybrid Retrieval → Researcher → Analyst → Fact Checker → Writer → Evaluation Report",
+    "caseStudy": [
+      ["Problem", "Compare evidence retrieval and verdict quality on a small, labeled claim-verification set."],
+      ["Approach", "A five-agent LangGraph workflow with conditional routing, typed state, structured outputs and bounded iterations."],
+      ["Evaluation", "Hybrid dense + lexical RRF retrieval raised GPT-4o mini verdict accuracy from 87.5% to 100% (8/8 synthetic cases). CI reported 85 passing tests across Python 3.11 and 3.13."],
+      ["Limitations", "Eight synthetic cases are a small fixture; the result is descriptive and not a general accuracy benchmark."],
+      ["What I learned", "TODO: add your personal takeaway from building and evaluating this workflow."]
+    ]
   },
   {
     "name": "JanSetu AI",
@@ -719,12 +732,6 @@ const projects = [
 
 const projectGrid = document.querySelector("#project-grid");
 const filterButtons = document.querySelectorAll(".filter-button");
-const repoCount = document.querySelector("#repo-count");
-const latestUpdate = document.querySelector("#latest-update");
-const changedCount = document.querySelector("#changed-count");
-const trackerStatus = document.querySelector("#tracker-status");
-const trackerList = document.querySelector("#tracker-list");
-const repoSnapshotKey = `github-repo-snapshot:${GITHUB_USER}`;
 const projectSearch = document.querySelector("#project-search");
 const projectCount = document.querySelector("#project-count");
 const loadMoreButton = document.querySelector("#load-more");
@@ -732,6 +739,92 @@ const PROJECTS_PER_PAGE = 6;
 let liveRepositories = null;
 let activeProjectFilter = "all";
 let visibleProjectLimit = PROJECTS_PER_PAGE;
+
+function setupNameReconstruction() {
+  const name = document.querySelector(".hero-name");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!name || motionQuery.matches || !window.requestAnimationFrame) return;
+
+  const bounds = name.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const canvas = document.createElement("canvas");
+  canvas.className = "name-reconstruction";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.width = Math.ceil(bounds.width * ratio);
+  canvas.height = Math.ceil(bounds.height * ratio);
+  canvas.style.width = `${bounds.width}px`;
+  canvas.style.height = `${bounds.height}px`;
+
+  const offscreen = document.createElement("canvas");
+  offscreen.width = canvas.width;
+  offscreen.height = canvas.height;
+  const source = offscreen.getContext("2d", { willReadFrequently: true });
+  const output = canvas.getContext("2d");
+  if (!source || !output) return;
+
+  const style = window.getComputedStyle(name);
+  source.scale(ratio, ratio);
+  source.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  source.textAlign = "center";
+  source.textBaseline = "middle";
+  source.fillStyle = "#ffffff";
+  source.fillText(name.textContent, bounds.width / 2, bounds.height / 2);
+
+  const pixels = source.getImageData(0, 0, canvas.width, canvas.height);
+  const targets = [];
+  const stride = Math.max(4, Math.round(5 * ratio));
+  for (let y = 0; y < canvas.height; y += stride) {
+    for (let x = 0; x < canvas.width; x += stride) {
+      if (pixels.data[(y * canvas.width + x) * 4 + 3] > 100) {
+        targets.push({ x: x / ratio, y: y / ratio });
+      }
+    }
+  }
+  if (!targets.length) return;
+
+  const center = { x: bounds.width / 2, y: bounds.height / 2 };
+  const particles = targets.map((target, index) => {
+    const angle = (index / targets.length) * Math.PI * 2;
+    const spoke = Math.floor((angle / (Math.PI * 2)) * 24);
+    const spokeAngle = (spoke / 24) * Math.PI * 2;
+    const distance = Math.max(bounds.width, bounds.height) * (0.65 + (index % 7) * 0.09);
+    return { target, start: { x: center.x + Math.cos(spokeAngle) * distance, y: center.y + Math.sin(spokeAngle) * distance } };
+  });
+
+  name.append(canvas);
+  name.classList.add("is-reconstructing");
+  const start = performance.now();
+  const duration = 1550;
+
+  function draw(now) {
+    if (motionQuery.matches || !name.isConnected) {
+      name.classList.remove("is-reconstructing");
+      canvas.remove();
+      return;
+    }
+    const progress = Math.min(1, (now - start) / duration);
+    const ease = 1 - Math.pow(1 - progress, 2.4);
+    output.clearRect(0, 0, bounds.width, bounds.height);
+    for (const particle of particles) {
+      const x = particle.start.x + (particle.target.x - particle.start.x) * ease;
+      const y = particle.start.y + (particle.target.y - particle.start.y) * ease;
+      output.fillStyle = `rgba(255,180,84,${0.25 + 0.75 * progress})`;
+      output.fillRect(x, y, 1.8, 1.8);
+    }
+    if (progress < 1) {
+      requestAnimationFrame(draw);
+    } else {
+      window.setTimeout(() => {
+        name.classList.remove("is-reconstructing");
+        canvas.remove();
+      }, 100);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -806,7 +899,7 @@ function renderProjects() {
   projectGrid.innerHTML = visible
     .map(
       (project) => `
-        <article class="project-card ${project.featured ? "featured-project" : ""}">
+        <article class="project-card ${project.featured ? "featured-project" : ""} ${project.priority <= 2 ? "lead-project" : ""}">
           <div class="project-topline">
             <span>${escapeHTML(project.role)}</span>
             <span>${escapeHTML(project.language)}${project.stars ? ` · ${project.stars} ★` : ""}</span>
@@ -818,7 +911,8 @@ function renderProjects() {
           <div class="project-tags">
             ${project.tags.map((tag) => `<span>${escapeHTML(tag)}</span>`).join("")}
           </div>
-          ${project.architecture ? `<details class="project-details"><summary>How it works</summary><p>${escapeHTML(project.architecture)}</p></details>` : ""}
+          ${project.architecture ? `<details class="project-details" ${project.priority <= 2 ? "open" : ""}><summary>How it works</summary><div class="architecture-content"><div class="architecture-flow" aria-label="${escapeHTML(project.architecture)}">${project.architecture.split("→").map(step => `<span>${escapeHTML(step.trim())}</span>`).join("<i aria-hidden=\"true\">→</i>")}</div><span class="flow-pulse" aria-hidden="true"></span></div></details>` : ""}
+          ${project.caseStudy ? `<details class="case-study"><summary>Case study</summary><div>${project.caseStudy.map(([label, detail]) => `<p><strong>${escapeHTML(label)}</strong> ${escapeHTML(detail)}</p>`).join("")}</div></details>` : ""}
           <div class="project-links">
             <a class="project-link" href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer">Repository</a>
             ${project.demo ? `<a class="project-link" href="${escapeHTML(project.demo)}" target="_blank" rel="noreferrer">Live demo</a>` : ""}
@@ -828,6 +922,70 @@ function renderProjects() {
     )
     .join("");
   if (!visible.length) projectGrid.innerHTML = `<p class="empty-state">No projects match this search. Try another keyword or choose All.</p>`;
+  setupArchitectureFlows();
+}
+
+function setupArchitectureFlows() {
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".project-details").forEach((details) => {
+    if (details.open && !motionQuery.matches) details.classList.add("flow-running");
+    details.addEventListener("toggle", () => {
+      if (details.open && !motionQuery.matches) {
+        details.classList.remove("flow-running");
+        requestAnimationFrame(() => details.classList.add("flow-running"));
+      } else {
+        details.classList.remove("flow-running");
+      }
+    });
+  });
+}
+
+function setupSupportingMotion() {
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.prepend(progress);
+
+  const metrics = document.querySelector(".metrics-strip");
+  const experience = document.querySelector("#work");
+  let metricsPlayed = false;
+
+  function updateScrollEffects() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
+    if (experience) {
+      const rect = experience.getBoundingClientRect();
+      const amount = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (rect.height + window.innerHeight * 0.35)));
+      experience.style.setProperty("--timeline-progress", motionQuery.matches ? "1" : String(amount));
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollEffects, { passive: true });
+  window.addEventListener("resize", updateScrollEffects);
+  updateScrollEffects();
+
+  if (!metrics || motionQuery.matches || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting) || metricsPlayed) return;
+    metricsPlayed = true;
+    observer.disconnect();
+    metrics.querySelectorAll("[data-count]").forEach((counter) => {
+      const target = Number(counter.dataset.count);
+      const decimals = Number(counter.dataset.decimals || 0);
+      const suffix = counter.textContent.replace(/[\d,.\s]/g, "");
+      const start = performance.now();
+      function count(now) {
+        const progress = Math.min(1, (now - start) / 800);
+        const value = target * (1 - Math.pow(1 - progress, 3));
+        const formatted = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString("en-US");
+        counter.innerHTML = `${formatted}${suffix ? `<span>${escapeHTML(suffix)}</span>` : ""}`;
+        if (progress < 1) requestAnimationFrame(count);
+      }
+      requestAnimationFrame(count);
+    });
+  }, { threshold: 0.35 });
+  observer.observe(metrics);
 }
 
 function setupLinkedInLinks() {
@@ -857,74 +1015,6 @@ loadMoreButton.addEventListener("click", () => {
   renderProjects();
 });
 
-function formatRelativeTime(dateInput) {
-  const date = new Date(dateInput);
-  const seconds = Math.max(1, Math.round((Date.now() - date.getTime()) / 1000));
-  const units = [
-    ["year", 31_536_000],
-    ["month", 2_592_000],
-    ["day", 86_400],
-    ["hour", 3_600],
-    ["minute", 60],
-  ];
-
-  for (const [unit, value] of units) {
-    const count = Math.floor(seconds / value);
-    if (count >= 1) {
-      return `${count} ${unit}${count === 1 ? "" : "s"} ago`;
-    }
-  }
-
-  return "just now";
-}
-
-function getStoredSnapshot() {
-  try {
-    return JSON.parse(localStorage.getItem(repoSnapshotKey) || "{}");
-  } catch {
-    return {};
-  }
-}
-
-function storeSnapshot(repos) {
-  const snapshot = Object.fromEntries(repos.map((repo) => [repo.name, repo.pushed_at]));
-  try { localStorage.setItem(repoSnapshotKey, JSON.stringify(snapshot)); } catch { /* Private browsing can disable storage. */ }
-}
-
-function renderTracker(repos) {
-  const previousSnapshot = getStoredSnapshot();
-  const sortedRepos = [...repos].sort((first, second) => new Date(second.pushed_at) - new Date(first.pushed_at));
-  const changedRepos = sortedRepos.filter((repo) => previousSnapshot[repo.name] && previousSnapshot[repo.name] !== repo.pushed_at);
-  const latestRepo = sortedRepos[0];
-
-  repoCount.textContent = String(sortedRepos.length);
-  latestUpdate.textContent = latestRepo ? formatRelativeTime(latestRepo.pushed_at) : "--";
-  changedCount.textContent = String(changedRepos.length);
-  trackerStatus.textContent = `Last synced ${new Date().toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  })}. Refreshes every ${Math.round(GITHUB_REFRESH_MS / 1000)} seconds.`;
-
-  trackerList.innerHTML = sortedRepos
-    .slice(0, 5)
-    .map((repo) => {
-      const changed = changedRepos.some((item) => item.name === repo.name);
-      return `
-        <a class="tracker-item ${changed ? "changed" : ""}" href="${repo.html_url}" target="_blank" rel="noreferrer">
-          <span>
-            <strong>${repo.name}</strong>
-            <small>${repo.language || "Mixed"} / pushed ${formatRelativeTime(repo.pushed_at)}</small>
-          </span>
-          <em>${changed ? "Updated" : "Open"}</em>
-        </a>
-      `;
-    })
-    .join("");
-
-  storeSnapshot(sortedRepos);
-}
-
 async function fetchGitHubRepos() {
   const response = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`, {
     headers: { Accept: "application/vnd.github+json" },
@@ -939,28 +1029,19 @@ async function fetchGitHubRepos() {
   return repositories.filter((repo) => repo.private !== true);
 }
 
-async function updateGitHubTracker() {
+async function updatePublicProjects() {
   try {
-    const repos = await fetchGitHubRepos();
-    liveRepositories = repos;
-
+    liveRepositories = await fetchGitHubRepos();
     renderProjects();
-    renderTracker(repos);
   } catch (error) {
-    trackerStatus.textContent =
-      "GitHub tracking is temporarily unavailable. The project cards still use the last curated portfolio data.";
-    trackerList.innerHTML = "";
-    console.warn(error);
+    console.info("Using curated project details while GitHub is unavailable.", error);
   }
-}
-
-function setupGitHubTracker() {
-  updateGitHubTracker();
-  window.setInterval(() => { if (!document.hidden) updateGitHubTracker(); }, GITHUB_REFRESH_MS);
 }
 
 setupLinkedInLinks();
 renderProjects();
-setupGitHubTracker();
+setupNameReconstruction();
+setupSupportingMotion();
+updatePublicProjects();
 
 
