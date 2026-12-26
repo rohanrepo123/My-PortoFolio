@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Rohan Kumar's resume: AI research, computer vision, NLP, agentic systems, projects and education." />
+    <meta name="theme-color" content="#f5f9ff" />
+    <link rel="canonical" href="https://rohanrepo123.github.io/My-PortoFolio/resume/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="resume.css" />
+    <title>Resume | Rohan Kumar</title>
+  </head>
+  <body>
+    <header class="resume-header">
+      <a class="back-link" href="../">&larr; Portfolio</a>
+      <a class="download-link" href="../assets/Rohan_Kumar_Resume.pdf" download>Download PDF</a>
+    </header>
+    <main class="resume-page">
+      <section class="resume-intro" aria-labelledby="resume-name">
+        <p class="eyebrow">AI / ML · Computer Vision · NLP</p>
+        <h1 id="resume-name">Rohan Kumar</h1>
+        <p class="summary">Computer Science and Engineering student focused on research-minded AI engineering: retrieval systems, language models, computer vision, and useful backend applications.</p>
+        <div class="contact-links" aria-label="Contact links">
+          <a href="mailto:rk0054952@gmail.com">Email</a>
+          <a href="https://github.com/rohanrepo123" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/rohan-kumar2027/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="entry-heading"><h3>IIIT Nagpur</h3><span>Aug 2023 – Aug 2027 (expected)</span></div>
+        <p class="entry-subtitle">B.Tech., Computer Science &amp; Engineering (AI &amp; ML)</p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Research experience</h2>
+        <div class="entry-heading"><h3>AI Research Intern · IIT Bombay (ANRF-PAIR Initiative, at SAMEER)</h3><span>Jun – Jul 2026</span></div>
+        <ul>
+          <li>Reimplemented a CVPR 2022 physics-informed Neural ODE framework for MRI k-space acquisition and reconstruction under Prof. Vikram M. Gadre.</li>
+          <li>Designed a raw k-space data pipeline and custom Neural ODE trajectory solver for MRI data and sampling trajectories.</li>
+          <li>Implemented a non-uniform fast Fourier transform (NUFFT) sampler for non-Cartesian k-space sampling, targeting the paper's reported benchmark of up to 33.06 PSNR / 0.86 SSIM.</li>
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Selected projects</h2>
+        <article class="project-entry">
+          <div class="entry-heading"><h3>Multi-Agent Research Reporter</h3><a href="https://github.com/rohanrepo123/multi-agent-research-reporter" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <p>Five-agent LangGraph workflow with conditional routing, typed shared state, structured reports, and bounded iterations. On 8 synthetic cases, hybrid dense and lexical RRF retrieval raised GPT-4o mini verdict accuracy from 87.5% to 100% (8/8). Includes FastAPI workspace and CLI, run history, cancellation, SQLite checkpoints, Markdown/PDF export, and CI reporting 85 passing tests across Python 3.11 and 3.13.</p>
+        </article>
+        <article class="project-entry">
+          <div class="entry-heading"><h3>AgentOps · Production Incident Investigation</h3><a href="https://github.com/rohanrepo123/AgentOps" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <p>Incident investigation platform combining documentation RAG with logs, metrics, database state, service health, and incident history. Retrieval tuning achieved 64.44% Recall@5 on a synthetic incident benchmark. Uses read-only tools, evidence tracking, and adaptive LangGraph hypothesis validation.</p>
+        </article>
+        <article class="project-entry">
+          <div class="entry-heading"><h3>Traffic Sign Detection &amp; Vision-Language Captioning</h3><a href="https://github.com/rohanrepo123/RoadCap-ReWIn-" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <p>Extended ReWaIn-MTS to approximately 11.4K image-caption pairs across 37 classes. YOLOv8x achieved 96.89% mAP@50 and 93.98% recall. Fine-tuned BLIP, ViT-GPT2, and Qwen3-VL; BLIP achieved 0.755 BLEU-4 and 1.799 CIDEr. Region-of-interest cropping and augmentation improved BLEU-4 by approximately 277% and CIDEr by approximately 131% over full-image training.</p>
+        </article>
+        <article class="project-entry">
+          <div class="entry-heading"><h3>Civic Complaint Prioritization</h3><a href="https://github.com/rohanrepo123/Civic-Complaint-Prioritization-a-NLP-approach" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <p>Classified 24,992 multilingual complaints across 32 categories and 4 urgency levels. IndicBERT and XLM-R outperformed classical ML models by 15% in overall F1; an NLI-based transformer achieved 82.95% urgency accuracy. FP16 and cosine scheduling cut training time by 30%.</p>
+        </article>
+      </section>
+
+      <section class="resume-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="skills-list">
+          <div><dt>Languages &amp; CS</dt><dd>Python, C/C++, SQL, OOP, data structures and algorithms</dd></div>
+          <div><dt>ML &amp; GenAI</dt><dd>PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, LangSmith, OpenCV, scikit-learn, SBERT, Unsloth, DeepEval, Ragas, LoRA, QLoRA</dd></div>
+          <div><dt>Areas</dt><dd>Deep learning, NLP, computer vision, fine-tuning, deployment, AI agents, LLM/RAG evaluation, voice agents</dd></div>
+          <div><dt>Backend &amp; data</dt><dd>FastAPI, Flask, REST, Streamlit, microservices, Redis, Celery, MySQL, FAISS, ChromaDB</dd></div>
+          <div><dt>Tools</dt><dd>Docker, AWS (basics), Render, Git, Linux, CI/CD, Jupyter, Colab, CUDA, Tesseract, LiveKit</dd></div>
+        </dl>
+      </section>
+
+      <section class="resume-section final-section" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements &amp; certifications</h2>
+        <ul>
+          <li>488th in the Amazon ML Challenge (score 0.9858).</li>
+          <li>Campus Finalist, HackWise IIM Indore, for KrishiMitra, an agricultural support platform.</li>
+          <li>4th at ClaudeSolvathon, IIIT Nagpur, for a RAG search engine over dark matter research data.</li>
+          <li>NVIDIA: Fundamentals of Accelerated Computing with CUDA Python; Fundamentals of Deep Learning; Building Transformer-Based NLP Applications.</li>
+        </ul>
+      </section>
+      <footer><a href="../">Back to portfolio</a><span>Updated from the supplied resume.</span></footer>
+    </main>
+  </body>
+</html>

@@ -1,2 +1,3 @@
 assets/*.pdf
+!assets/Rohan_Kumar_Resume.pdf
 robots.txt

@@ -86,3 +86,5 @@ The live site discovers public repositories from the GitHub API and displays cur
 Featured projects include AgentOps, RoadCap, Civic Complaint Prioritization, CivicFlow, Multi-Agent Research Reporter and Corrective RAG. JanSetu AI is also included as a civic-service routing prototype. Project cards support category filters, keyword search, expandable architecture notes and incremental loading. Curated content remains available when the public GitHub API is unavailable.
 
 Static site: open `index.html` through a local HTTP server. No build or package installation is required. GitHub Pages deploys from `main` through the existing workflow.
+
+The public resume is available at `resume/` and as `assets/Rohan_Kumar_Resume.pdf`. The published PDF has the phone contact removed.
